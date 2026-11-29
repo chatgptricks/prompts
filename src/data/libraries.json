@@ -1,5 +1,143 @@
 [
   {
+    "id": "claude-floor-plan",
+    "section": "visuals",
+    "title": "Claude Floor Plan",
+    "shortTitle": "Claude Floor Plan",
+    "summary": "10 steps to build a furnished 3D home from a floor plan",
+    "description": "Use the Blueprint skill for Claude Code to turn a floor plan into a furnished Blender model and animate the walkthrough.",
+    "accent": "emerald",
+    "tags": [
+      "Claude Code",
+      "Blender",
+      "3D Design",
+      "Floor Plans"
+    ],
+    "tipsTitle": "Before you start",
+    "tips": [],
+    "entryPromptId": "blueprint",
+    "cover": {
+      "src": "/3d-home/cover.jpg",
+      "alt": "Illustration of a painter brushing a wall in an apartment under renovation.",
+      "width": 1080,
+      "height": 1446
+    },
+    "prompts": [
+      {
+        "id": "blueprint",
+        "title": "Turn a floor plan into a 3D home with Claude",
+        "category": "3D Design",
+        "kind": "guide",
+        "layout": "step-guide",
+        "body": "Turn a floor plan into a 3D home with Claude\n\nWhat you need\n- Claude Code\n- Blender\n- Node.js and Python installed\n- A sketch, a floor plan, or a photo of one\n- A graphics card with 8 GB or more\n- Optional: ElevenLabs for the music\n\n1. Install the skill\n\nPaste this in your terminal:\n\nnpx skills add Nyxera0x/blueprint -g -a claude-code\n\nThen download the free materials (run it once):\n\npython ~/.claude/skills/blueprint/houses/courtyard/fetch_assets.py\n\nOpen Claude Code and type /blueprint\n\n2. Get your floor plan\n\nAlready have a sketch, a plan, or a photo of one? Skip this. No plan? Ask for an image prompt and generate it in any image model:\n\n/blueprint Write me an image prompt for [a hand-drawn floor plan of a single-storey Japanese courtyard house, 14 x 14 m, a 7 x 7 m courtyard with a maple]. Black pen on off-white paper, shot straight down on a desk. Dimension lines with numbers, room labels in English capitals, sliding doors drawn on the courtyard side. Sparse, like an architect's quick sketch.\n\nTip: A photo of a napkin sketch works too.\n\n3. Turn the drawing into numbers\n\n/blueprint Read this plan into numbers before you build anything: [the sketch].\n1. Find the scale. Trust the dimension labels over the pixels.\n2. List every room with its corners in metres, every wall with its thickness, every door and window with its width and height.\n3. List the furniture the drawing shows and where it stands.\n4. Tell me what doesn't add up.\n\nTip: Image models distort scale. Trust the labels\n\n4. Lock the look\n\nWrite 3 image prompts for the finished house, one per view I'll render: [high over one corner], [inside the tatami room looking out at the maple], [along the veranda after rain]. The same materials in all 3: [charred cedar, pale plaster, a dark standing-seam roof, tatami, washi, wet stone, a red maple on moss].\n\nGenerate the 3 images and give them back to Claude.\n\nTip: From here on, they decide every material, lamp and cushion.\n\n5. Build it like a carpenter\n\nBuild the house in Blender as one Python script. Every part is its own object: [footings, sills, joists, posts, plates, tie beams, rafters, roof strips, cladding boards, floor boards, tatami mats with their black edging, shoji frames with every kumiko strip, glass doors, furniture, garden stones].\nTag every part with its stage so a film can fly them in by stage and count them.\nUse free CC0 materials and plants from Poly Haven.\nBuild the 4 wings with one function: address each by its side and (u, v), so the roof's hips and valleys fall on the diagonals.\n\nTip: Result: 2,444 separate parts, built like a real house.\n\n6. Compare with the references\n\nRender each view at 960x540 and 32 samples. Put the reference next to it and list what differs: proportions, materials, light, what's missing, what pokes through. Fix the list and render again. Stop when the list is empty.\n\nTip: This loop is where it goes from \"3D model\" to \"looks real.\"\n\n7. Pick the light\n\nAdd a --look flag. [dusk] keeps the references' blue hour. [day] is a bright day after rain: a pale sky with clouds, a low sun from the south-east, wet boards, the room lights at half. Render both from the same camera.\n\nTip: One flag switches the whole scene: dusk or day.\n\n8. Film it building itself\n\nOpen the film on the input: [the sketch] as a plane on the desk, mapped so its plan is the real 14 x 14 m, seen straight down through a 200 mm lens so the first frame is the photo.\n- the camera spirals down while the lens shortens: the plan keeps its size and the perspective opens\n- the parts fly in by stage onto the paper in white clay, each stage flashing its own colour as it lands: [foundation, frame, floors, walls, shoji, interior, roof, garden]\n- a counter in the corner counts every part\n- then a wave runs out from [the maple]: paper to hillside, clay to real materials, the sky to [day], the lights on\n- a slow hold, a dive over the roof into the court, in through the open glass, then turn round to the garden and pull back to the seat\nNever face a blank wall up close. Write timeline.json with every landing.\n\nTip: timeline.json is what the sound syncs to in Step 10.\n\n9. Make it fit your GPU\n\nRender crashed with \"out of memory\"? Use this:\n\nFind what eats the memory. List the meshes by polygon count and the textures by size, then fix the biggest ones for the film only.\n\nTip: 32M polygons → 5.5 GB peak. Fits an 8 GB card.\n\n10. Add sound\n\nScore it from timeline.json: [stone knocks for the footings, hollow wood for the posts and beams, paper for every sheet of washi, thin metal for each roof strip, a rustle as the maple grows, rain arriving with the wave]. Get a music track from ElevenLabs with its sections cut to the film's beats, find its swell and offset it onto the wave. Master to -14 LUFS.\n\nTip: 1,335 sounds, synced to every part that lands.\n\nBonus · Use your floor plan\n\n/blueprint Same pipeline for [this floor plan from a sales brochure]. Trace the walls from the plan's fill at its scale bar, read the doors and windows on a metre grid, build the furniture from the plan's symbols. The film: a dollhouse view, then walk through [the living room to the kitchen].\n\nTip: Swap anything in [brackets] for your own house.\n\nProject and demo by @Nyxera0x\nhttps://github.com/Nyxera0x/blueprint\nhttps://x.com/Nyxera0x/status/2125236477667758136",
+        "note": "Use the Blueprint skill for Claude Code to turn a floor plan into a furnished Blender model and animate the walkthrough.",
+        "variables": [],
+        "placeholderStyle": "literal",
+        "images": [],
+        "tags": [
+          "Claude Code",
+          "Blender",
+          "3D Design",
+          "Floor Plans"
+        ],
+        "requirements": [
+          "Claude Code",
+          "Blender",
+          "Node.js and Python installed",
+          "A sketch, a floor plan, or a photo of one",
+          "A graphics card with 8 GB or more",
+          "Optional: ElevenLabs for the music"
+        ],
+        "steps": [
+          {
+            "title": "Install the skill",
+            "body": "npx skills add Nyxera0x/blueprint -g -a claude-code\npython ~/.claude/skills/blueprint/houses/courtyard/fetch_assets.py",
+            "commands": [
+              {
+                "instructions": "Paste this in your terminal:",
+                "body": "npx skills add Nyxera0x/blueprint -g -a claude-code"
+              },
+              {
+                "instructions": "Then download the free materials (run it once):",
+                "body": "python ~/.claude/skills/blueprint/houses/courtyard/fetch_assets.py"
+              }
+            ],
+            "after": "Open Claude Code and type /blueprint"
+          },
+          {
+            "title": "Get your floor plan",
+            "body": "/blueprint Write me an image prompt for [a hand-drawn floor plan of a single-storey Japanese courtyard house, 14 x 14 m, a 7 x 7 m courtyard with a maple]. Black pen on off-white paper, shot straight down on a desk. Dimension lines with numbers, room labels in English capitals, sliding doors drawn on the courtyard side. Sparse, like an architect's quick sketch.",
+            "tip": "A photo of a napkin sketch works too.",
+            "instructions": "Already have a sketch, a plan, or a photo of one? Skip this. No plan? Ask for an image prompt and generate it in any image model:"
+          },
+          {
+            "title": "Turn the drawing into numbers",
+            "body": "/blueprint Read this plan into numbers before you build anything: [the sketch].\n1. Find the scale. Trust the dimension labels over the pixels.\n2. List every room with its corners in metres, every wall with its thickness, every door and window with its width and height.\n3. List the furniture the drawing shows and where it stands.\n4. Tell me what doesn't add up.",
+            "tip": "Image models distort scale. Trust the labels"
+          },
+          {
+            "title": "Lock the look",
+            "body": "Write 3 image prompts for the finished house, one per view I'll render: [high over one corner], [inside the tatami room looking out at the maple], [along the veranda after rain]. The same materials in all 3: [charred cedar, pale plaster, a dark standing-seam roof, tatami, washi, wet stone, a red maple on moss].",
+            "tip": "From here on, they decide every material, lamp and cushion.",
+            "after": "Generate the 3 images and give them back to Claude."
+          },
+          {
+            "title": "Build it like a carpenter",
+            "body": "Build the house in Blender as one Python script. Every part is its own object: [footings, sills, joists, posts, plates, tie beams, rafters, roof strips, cladding boards, floor boards, tatami mats with their black edging, shoji frames with every kumiko strip, glass doors, furniture, garden stones].\nTag every part with its stage so a film can fly them in by stage and count them.\nUse free CC0 materials and plants from Poly Haven.\nBuild the 4 wings with one function: address each by its side and (u, v), so the roof's hips and valleys fall on the diagonals.",
+            "tip": "Result: 2,444 separate parts, built like a real house."
+          },
+          {
+            "title": "Compare with the references",
+            "body": "Render each view at 960x540 and 32 samples. Put the reference next to it and list what differs: proportions, materials, light, what's missing, what pokes through. Fix the list and render again. Stop when the list is empty.",
+            "tip": "This loop is where it goes from \"3D model\" to \"looks real.\""
+          },
+          {
+            "title": "Pick the light",
+            "body": "Add a --look flag. [dusk] keeps the references' blue hour. [day] is a bright day after rain: a pale sky with clouds, a low sun from the south-east, wet boards, the room lights at half. Render both from the same camera.",
+            "tip": "One flag switches the whole scene: dusk or day."
+          },
+          {
+            "title": "Film it building itself",
+            "body": "Open the film on the input: [the sketch] as a plane on the desk, mapped so its plan is the real 14 x 14 m, seen straight down through a 200 mm lens so the first frame is the photo.\n- the camera spirals down while the lens shortens: the plan keeps its size and the perspective opens\n- the parts fly in by stage onto the paper in white clay, each stage flashing its own colour as it lands: [foundation, frame, floors, walls, shoji, interior, roof, garden]\n- a counter in the corner counts every part\n- then a wave runs out from [the maple]: paper to hillside, clay to real materials, the sky to [day], the lights on\n- a slow hold, a dive over the roof into the court, in through the open glass, then turn round to the garden and pull back to the seat\nNever face a blank wall up close. Write timeline.json with every landing.",
+            "tip": "timeline.json is what the sound syncs to in Step 10."
+          },
+          {
+            "title": "Make it fit your GPU",
+            "body": "Find what eats the memory. List the meshes by polygon count and the textures by size, then fix the biggest ones for the film only.",
+            "tip": "32M polygons → 5.5 GB peak. Fits an 8 GB card.",
+            "instructions": "Render crashed with \"out of memory\"? Use this:"
+          },
+          {
+            "title": "Add sound",
+            "body": "Score it from timeline.json: [stone knocks for the footings, hollow wood for the posts and beams, paper for every sheet of washi, thin metal for each roof strip, a rustle as the maple grows, rain arriving with the wave]. Get a music track from ElevenLabs with its sections cut to the film's beats, find its swell and offset it onto the wave. Master to -14 LUFS.",
+            "tip": "1,335 sounds, synced to every part that lands."
+          }
+        ],
+        "bonusPrompt": {
+          "title": "Bonus · Use your floor plan",
+          "body": "/blueprint Same pipeline for [this floor plan from a sales brochure]. Trace the walls from the plan's fill at its scale bar, read the doors and windows on a metre grid, build the furniture from the plan's symbols. The film: a dollhouse view, then walk through [the living room to the kitchen].",
+          "tip": "Swap anything in [brackets] for your own house."
+        },
+        "resources": [
+          {
+            "label": "Blueprint on GitHub",
+            "url": "https://github.com/Nyxera0x/blueprint"
+          },
+          {
+            "label": "Original video by @Nyxera0x",
+            "url": "https://x.com/Nyxera0x/status/2125236477667758136"
+          }
+        ],
+        "source": {
+          "account": "Nyxera0x",
+          "url": "https://x.com/Nyxera0x/status/2125236477667758136",
+          "kind": "project"
+        },
+        "addedAt": "2026-11-29"
+      }
+    ]
+  },
+  {
     "id": "photo-transformations",
     "section": "visuals",
     "title": "Photo transformations",

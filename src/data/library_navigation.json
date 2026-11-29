@@ -621,6 +621,7 @@
   },
   "directPromptPages": {
     "digital-footprint": "privacy-memory/digital-footprint-cleanup",
-    "fix-your-life": "learning-growth/fix-your-life"
+    "fix-your-life": "learning-growth/fix-your-life",
+    "3d-home": "claude-floor-plan/blueprint"
   }
 }

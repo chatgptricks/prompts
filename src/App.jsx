@@ -414,6 +414,10 @@ function VisitCounter({ library }) {
 }
 
 function DirectEntryLibraryPage({ library, prompt, draft, favoriteSet, onDraftChange, onResetDraft, onToggleFavorite, onCopy }) {
+  if (prompt.layout === 'step-guide') {
+    return <StepGuide library={library} prompt={prompt} isFavorite={favoriteSet.has(prompt.key)} onToggleFavorite={onToggleFavorite} onCopy={onCopy} />
+  }
+
   return (
     <div className="page prompt-page">
       <PromptComposer
